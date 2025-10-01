@@ -7,20 +7,21 @@ public class FullNameParser {
         //get users name
         System.out.print("What is your name?: ");
         String fullName = scanner.nextLine().trim();
-        String[] arrayName = fullName.split(" ");
+        String[] arrayName = fullName.split("\\s+");
         String firstName = arrayName[0];
-        String middleName = arrayName[1];
-        String lastName = arrayName[2];
+        String middleName;
+        String lastName;
 
-        String fillPrintName = firstName;
-        if(!middleName.isEmpty()){
-            fillPrintName += " " + middleName;
+        if(arrayName.length == 2) {
+            middleName = "";
+            lastName = arrayName[1];
         }
-        if(!lastName.isEmpty()){
-            fillPrintName += " " + lastName;
+        else{
+            middleName = arrayName[1];
+            lastName = arrayName[2];
         }
+
         System.out.printf("Your first name is: %s\nYour middle name is: %s\nYour last name is: %s", firstName, middleName, lastName);
 
-        //output
     }
 }
